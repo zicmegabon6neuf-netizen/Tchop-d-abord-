@@ -17,35 +17,29 @@
 .fiche-texte p{line-height:1.5;overflow-wrap:anywhere}
 .fiche-fermer{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;font-size:24px;z-index:2}
 
-/* Animation d'accueil : un homme qui mange un plat africain (5 s) */
-.intro{position:fixed;inset:0;z-index:100;background:#101010;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;animation:introOut .4s 5s forwards}
-.intro .mangeur{width:min(440px,92vw,62vh);height:auto}
-.intro p{font:800 22px Manrope,sans-serif;margin:0;text-align:center}
-.intro p em{font-style:normal;color:#ff7900}
-.intro button{background:none;border:1px solid #666;color:#fff;padding:9px 20px;font-size:13px}
-.intro i{width:min(220px,60vw);height:3px;background:#ff7900;transform-origin:left;animation:barre 5s linear both}
+/* Ouverture publicitaire (5 s) */
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:radial-gradient(circle at 50% 42%,#4a250c,#140b06 55%,#070504);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;padding:24px;animation:sortie .6s 5s forwards}
+.intro>*{position:relative;z-index:1}
+.intro .intro-logo{width:min(220px,55vw);animation:monte .8s .2s both}
+.intro .intro-plat{width:min(480px,86vw,50vh);animation:plat 5s cubic-bezier(.2,.7,.2,1) both}
+.intro-texte{text-align:center;text-shadow:0 2px 14px #000}
+.intro-texte small{display:block;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#f0b35a;animation:monte .8s 1.2s both}
+.intro-texte p{font:700 clamp(30px,8vw,48px) 'Playfair Display',serif;margin:10px 0 0;animation:monte .9s 1.6s both}
+.intro-texte em{color:#ff9433}
+.intro button{position:absolute;top:18px;right:18px;z-index:2;background:#0006;border:1px solid #fff5;border-radius:30px;color:#fff;padding:8px 18px;font-size:12px}
+.intro i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#ff7900;transform-origin:left;animation:barre 5s linear both;z-index:2}
+.pub{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.intro .pub{z-index:0}
+.intro.video{justify-content:flex-end;padding-bottom:9vh}
+.intro.video .intro-plat{display:none}
+.intro.video:after{content:"";position:absolute;inset:0;background:linear-gradient(#0008,#0000 30%,#0000 55%,#000d)}
+.intro.video .intro-logo{position:absolute;top:18px;left:18px;width:150px}
+.hero-plat{width:min(440px,100%);filter:drop-shadow(0 25px 40px #0008);animation:tourne 60s linear infinite}
+.hero-art .pub{border-radius:18px;z-index:1}
+.hero-art .floating-tag{z-index:2}
+@keyframes plat{0%{opacity:0;transform:scale(.6) rotate(-35deg)}25%{opacity:1}45%{transform:scale(1) rotate(0)}100%{transform:scale(1.08) rotate(4deg)}}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}}
 @keyframes barre{from{transform:scaleX(0)}}
-@keyframes introOut{to{opacity:0;visibility:hidden}}
-.hero-art .mangeur{width:min(440px,100%);height:auto}
-.mangeur .bras{transform-origin:305px 300px;animation:bras 5s ease-in-out both}
-.mangeur .bouchee{animation:bouchee 5s linear both}
-.mangeur .sourire{animation:sourire 5s linear both}
-.mangeur .bouche{opacity:0;animation:bouche 5s linear both}
-.mangeur .macher{opacity:0;transform-origin:200px 176px;animation:macher 5s linear both}
-.mangeur .yeux{animation:yeux 5s linear both}
-.mangeur .yeux-ravis{opacity:0;animation:ravis 5s linear both}
-.mangeur .tete{transform-origin:200px 195px;animation:tete 5s ease-in-out both}
-.mangeur .miam{opacity:0;transform-origin:318px 65px;animation:miam 5s ease-out both}
-.mangeur .vapeur{animation:vapeur 1.25s ease-out 4}
-.hero-art .mangeur *{animation-iteration-count:infinite}
-@keyframes bras{0%{transform:rotate(-20deg)}18%,26%{transform:rotate(-58deg)}46%,52%{transform:rotate(0)}68%,100%{transform:rotate(-42deg)}}
-@keyframes bouchee{0%,21%{opacity:0}22%,50%{opacity:1}51%,100%{opacity:0}}
-@keyframes sourire{0%,35%{opacity:1}36%,85%{opacity:0}86%,100%{opacity:1}}
-@keyframes bouche{0%,35%{opacity:0}36%,51%{opacity:1}52%,100%{opacity:0}}
-@keyframes macher{0%,51%{opacity:0;transform:none}52%,58%,68%,78%{opacity:1;transform:scaleY(1)}63%,73%,83%{opacity:1;transform:scaleY(.35)}85%{opacity:1}86%,100%{opacity:0}}
-@keyframes yeux{0%,58%{opacity:1}59%,100%{opacity:0}}
-@keyframes ravis{0%,58%{opacity:0}59%,100%{opacity:1}}
-@keyframes tete{0%,30%{transform:none}46%{transform:translateY(5px) rotate(3deg)}60%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}80%,100%{transform:none}}
-@keyframes miam{0%,70%{opacity:0;transform:scale(.3)}78%{opacity:1;transform:scale(1.12)}84%,100%{opacity:1;transform:scale(1)}}
-@keyframes vapeur{from{opacity:.9;transform:translateY(12px)}to{opacity:0;transform:translateY(-16px)}}
-@media(prefers-reduced-motion:reduce){.intro{display:none}.mangeur *{animation:none!important}}
+@keyframes sortie{to{opacity:0;visibility:hidden}}
+@keyframes tourne{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}.hero-plat{animation:none}}

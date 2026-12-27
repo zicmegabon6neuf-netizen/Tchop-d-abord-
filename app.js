@@ -53,4 +53,6 @@ $('#productGrid').addEventListener('click',e=>{
 });
 
 $('#passerIntro').onclick=()=>$('#intro').remove();
-$('#intro').addEventListener('animationend',e=>{if(e.animationName==='introOut')e.currentTarget.remove();});
+$('#intro').addEventListener('animationend',e=>{if(e.animationName==='sortie')e.currentTarget.remove();});
+// Vidéo publicitaire facultative : déposer pub.mp4 à côté de index.html.
+document.querySelectorAll('video.pub').forEach(v=>{v.style.opacity=0;const montrer=()=>{v.style.opacity=1;v.closest('.intro')?.classList.add('video');};if(v.readyState>=3)montrer();v.addEventListener('playing',montrer);v.addEventListener('error',()=>v.remove());});
