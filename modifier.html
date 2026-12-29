@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111111"><meta name="description" content="Tchop d’abord — La boutique en ligne. Plats africains, grillades et boissons. Paiement à la livraison au Gabon."><title>Modifier un article — Tchop d’abord</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"></head><body style="background:var(--paper)">
+<header class="admin-header"><a class="brand" href="index.html"><img src="logo.svg" alt="Tchop d’abord"></a><span>MODIFICATION</span><a href="menu.html#admin" style="color:inherit">← Retour</a></header>
+<main class="admin-content">
+<form class="product-editor" id="productForm">
+    <div class="editor-head"><h2 id="editorTitle">Modifier l’article</h2><a class="close" href="menu.html#admin" aria-label="Fermer">×</a></div>
+    <input type="hidden" name="id">
+    <label>Nom du plat<input name="name" required maxlength="100" placeholder="Ex. Poulet nyembwé"></label>
+    <label>Catégorie<select name="category"><option>Plats africains</option><option>Grillades</option><option>Accompagnements</option><option>Boissons</option><option>Desserts</option><option>Épicerie</option><option>Fruits & légumes</option><option>Autres</option></select></label>
+    <label>Prix (FCFA)<input name="price" type="number" min="0" step="50" required></label>
+    <label>Stock<input name="stock" type="number" min="0" step="1" value="0" required></label>
+    <label>Description<textarea name="description" maxlength="500" placeholder="Décrivez le plat"></textarea></label>
+    <label>Photo du plat<input name="image" type="file" accept="image/*"><img id="apercu" alt="Photo actuelle" style="width:120px;height:120px;object-fit:cover;margin-top:8px"></label>
+    <label class="checkline"><input name="active" type="checkbox" checked> Publier cet article</label>
+    <div class="admin-error" id="productError"></div>
+    <button class="btn orange full" type="submit">Enregistrer l’article</button>
+  </form>
+</main>
+<script src="produits.js"></script><script src="statique.js"></script>
+<script>
+(async()=>{
+const retour='menu.html#admin';
+if(!sessionStorage.getItem('tchopAdmin')){location.replace('menu.html#adminLogin');return;}
+await apiStatique('/api/auth/login',{method:'POST',body:JSON.stringify({code:window.CODE_ADMIN})});
+const id=Number(new URLSearchParams(location.search).get('id'));
+const p=(await apiStatique('/api/admin/products')).find(x=>x.id===id);
+if(!p){location.replace(retour);return;}
+const f=document.getElementById('productForm'),apercu=document.getElementById('apercu');
+['id','name','category','price','stock','description'].forEach(k=>f.elements[k].value=p[k]??'');
+f.elements.active.checked=p.active===1;
+if(p.image)apercu.src=p.image;else apercu.hidden=true;
+f.elements.image.onchange=()=>{const x=f.elements.image.files[0];if(x){apercu.src=URL.createObjectURL(x);apercu.hidden=false;}};
+f.onsubmit=async e=>{e.preventDefault();const fd=new FormData();['name','category','price','stock','description'].forEach(k=>fd.append(k,f.elements[k].value));fd.append('active',f.elements.active.checked?'1':'0');if(f.elements.image.files[0])fd.append('image',f.elements.image.files[0]);
+try{await apiStatique('/api/admin/products/'+id,{method:'PUT',body:fd});location.href=retour;}catch(err){document.getElementById('productError').textContent=err.message;}};
+})();
+</script></body></html>
