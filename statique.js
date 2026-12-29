@@ -18,4 +18,5 @@ const d=Object.fromEntries(o.body),ancien=brouillon.find(p=>p.id===id);
 const image=d.image&&d.image.size?await reduire(d.image):ancien?.image||'';
 const p={id:id||Date.now(),name:d.name.trim(),category:d.category,description:d.description.trim(),price:Number(d.price),stock:Number(d.stock),active:Number(d.active),image};
 garder(ancien?brouillon.map(x=>x.id===id?p:x):[p,...brouillon]);return{};};
-document.querySelector('#publier').onclick=()=>{const t='window.CODE_ADMIN = '+JSON.stringify(window.CODE_ADMIN)+';\nwindow.PRODUITS = '+JSON.stringify(brouillon)+';\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.download='produits.js';a.click();};
+const boutonPublier=document.querySelector('#publier');
+if(boutonPublier) boutonPublier.onclick=()=>{const t='window.CODE_ADMIN = '+JSON.stringify(window.CODE_ADMIN)+';\nwindow.PRODUITS = '+JSON.stringify(brouillon)+';\n';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/javascript'}));a.download='produits.js';a.click();};
